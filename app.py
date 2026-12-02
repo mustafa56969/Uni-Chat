@@ -1,4 +1,5 @@
 import os
+import time
 from datetime import datetime
 import streamlit as st
 
@@ -20,7 +21,7 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ------------------------------------------------------------------ CSS
+# ------------------------------------------------------------------ CSS + spinner
 st.html(
     """
 <style>
@@ -94,6 +95,52 @@ section[data-testid="stSidebar"] {
     background: linear-gradient(180deg, #0f1d16, #0b110e) !important;
     border-right: 1px solid var(--outline);
 }
+
+/* ---------- M3E SPINNER ---------- */
+.m3e-spinner {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 20px;
+    background: linear-gradient(160deg, var(--surface-hi2), var(--surface-hi));
+    border: 1px solid var(--outline);
+    border-radius: 24px 24px 24px 8px;
+    max-width: 260px; margin: 10px 0;
+    animation: popIn 0.3s var(--spring);
+}
+.m3e-spinner .orbit {
+    position: relative; width: 28px; height: 28px;
+}
+.m3e-spinner .orbit span {
+    position: absolute; width: 8px; height: 8px; border-radius: 50%;
+    background: var(--primary);
+    box-shadow: 0 0 8px rgba(92,230,155,0.8);
+    animation: orbit 1.2s linear infinite;
+}
+.m3e-spinner .orbit span:nth-child(1) { animation-delay: 0s; }
+.m3e-spinner .orbit span:nth-child(2) { animation-delay: -0.4s; }
+.m3e-spinner .orbit span:nth-child(3) { animation-delay: -0.8s; }
+@keyframes orbit {
+    0% { transform: rotate(0deg) translateX(10px) scale(1); opacity: 1; }
+    70% { transform: rotate(250deg) translateX(10px) scale(0.4); opacity: 0.4; }
+    100% { transform: rotate(360deg) translateX(10px) scale(1); opacity: 1; }
+}
+.m3e-spinner .label {
+    font-size: 0.85rem; font-weight: 600; color: var(--primary);
+    letter-spacing: 0.02em;
+}
+.m3e-spinner .label::after {
+    content: ""; animation: dots 1.2s steps(4, end) infinite;
+}
+@keyframes dots {
+    0% { content: ""; }
+    25% { content: "."; }
+    50% { content: ".."; }
+    75% { content: "..."; }
+    100% { content: ""; }
+}
+@keyframes popIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.98); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
 </style>
 """
 )
@@ -149,9 +196,7 @@ def get_dir_signature(data_dir: str) -> tuple:
 
 
 def generate_fallback_answer(question: str, records: list[dict]) -> dict:
-    """Return a helpful answer even when no confident match exists."""
     question_lower = question.lower()
-    # Try keyword overlap with all records
     best_record = None
     best_overlap = 0
     for r in records:
@@ -168,13 +213,33 @@ def generate_fallback_answer(question: str, records: list[dict]) -> dict:
         }
     topics = ", ".join(sorted({r["section"] for r in records}))
     return {
-        "answer": (
-            f"I'm not sure about **\"{question}\"**. You can try asking about:\n\n"
-            f"**{topics}**"
-        ),
+        "answer": f"I'm not sure about **\"{question}\"**. You can try asking about:\n\n**{topics}**",
         "source": "No Match",
         "score": 0.0,
     }
+
+
+# ------------------------------------------------------------------ TWO-STAGE spinner
+def show_quick_spinner(text: str = "Thinking"):
+    """Fast ~1s M3E spinner shown on button click."""
+    placeholder = st.empty()
+    placeholder.html(
+        f'<div class="m3e-spinner"><div class="orbit"><span></span><span></span><span></span></div>'
+        f'<div class="label">{text}</div></div>'
+    )
+    time.sleep(1.0)
+    placeholder.empty()
+
+
+def show_answer_spinner(text: str = "Generating answer"):
+    """Slower ~2s M3E spinner shown while the answer is prepared."""
+    placeholder = st.empty()
+    placeholder.html(
+        f'<div class="m3e-spinner"><div class="orbit"><span></span><span></span><span></span></div>'
+        f'<div class="label">{text}</div></div>'
+    )
+    time.sleep(2.0)
+    placeholder.empty()
 
 
 # ------------------------------------------------------------------ session state
@@ -194,16 +259,16 @@ vectorizer, matrix, records = get_cached_kb(BASE_DIR, sig)
 txt_files = list_txt_files(BASE_DIR)
 gemini_client = get_gemini_client()
 
-# ------------------------------------------------------------------ PRESET QUESTIONS (sidebar + main)
+# ------------------------------------------------------------------ PRESET QUESTIONS (fuller!)
 PRESET_QUESTIONS = [
-    ("📘 CGPA", "How is CGPA calculated?"),
-    ("🎓 Admissions", "What are the admission eligibility requirements?"),
-    ("💰 Scholarships", "What scholarships are available?"),
-    ("🏠 Hostel", "Is hostel accommodation available?"),
-    ("⚖️ Exam Rules", "What happens if a student is caught cheating in an exam?"),
-    ("📚 Library", "What facilities are available in the library?"),
-    ("📅 Semester Freeze", "How do I apply for a semester freeze?"),
-    ("🧾 Fee Deadline", "What happens if I fail to pay fees on time?"),
+    ("📘 How is CGPA calculated?", "How is CGPA calculated and what is the minimum CGPA required to stay in good academic standing?"),
+    ("🎓 Admission eligibility?", "What are the admission eligibility requirements and required documents for undergraduate programs?"),
+    ("💰 Scholarship options?", "What scholarships and financial aid are available and how do I apply for them?"),
+    ("🏠 Hostel facilities?", "Is hostel accommodation available and what facilities does it provide?"),
+    ("⚖️ Exam cheating rules?", "What happens if a student is caught cheating in an exam and what is the disciplinary policy?"),
+    ("📚 Library facilities?", "What facilities are available in the library and what are the opening hours?"),
+    ("📅 Semester freeze?", "How do I apply for a semester freeze and what is the deadline?"),
+    ("🧾 Late fee penalty?", "What happens if I fail to pay my university fees on time?"),
 ]
 
 # ------------------------------------------------------------------ sidebar
@@ -263,7 +328,6 @@ tab_chat, tab_data = st.tabs(["💬 Chatbot", "📝 Dataset Manager"])
 
 # ============================================================== CHAT TAB
 with tab_chat:
-    # Preset chips always visible
     st.markdown("#### 💡 Try a topic")
     cols = st.columns(4)
     for i, (label, question) in enumerate(PRESET_QUESTIONS):
@@ -274,7 +338,6 @@ with tab_chat:
 
     st.divider()
 
-    # Chat history
     for m in st.session_state.messages:
         if m["role"] == "user":
             st.html(
@@ -290,12 +353,14 @@ with tab_chat:
                 f'<div class="chip">{m["source"]}{sc}</div></div>'
             )
 
-    # Input
     typed = st.chat_input("Ask a university question…")
     active_q = typed or st.session_state.quick_q
     st.session_state.quick_q = None
 
     if active_q:
+        # ---- Stage 1: quick 1s spinner ----
+        show_quick_spinner("Thinking")
+
         ts = datetime.now().strftime("%H:%M")
         st.session_state.messages.append({"role": "user", "content": active_q, "time": ts})
 
@@ -306,9 +371,11 @@ with tab_chat:
                 "score": 1.0,
             }
         else:
+            # ---- Stage 2: 2s spinner while searching/generating ----
+            show_answer_spinner("Searching knowledge base")
+
             res = search_kb(active_q, vectorizer, matrix, records, threshold=threshold)
 
-            # Fallback: if no confident match, try keyword overlap or Gemini
             if res["source"] == "No Match":
                 if use_gemini and gemini_client is not None:
                     g = ask_gemini(gemini_client, active_q)
@@ -318,8 +385,6 @@ with tab_chat:
                         res = generate_fallback_answer(active_q, records)
                 else:
                     res = generate_fallback_answer(active_q, records)
-
-            # Optional Gemini polish even on match
             elif use_gemini and gemini_client is not None:
                 g = ask_gemini(gemini_client, active_q, res["answer"])
                 if g and not g.startswith("Gemini error"):
