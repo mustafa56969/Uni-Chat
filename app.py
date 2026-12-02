@@ -14,8 +14,10 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-st.markdown(
+# ------------------------------------------------------------------ CSS (wrapped in <style>)
+st.html(
     """
+<style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -217,9 +219,19 @@ div[data-testid="stSlider"] label,
 div[data-testid="stToggle"] label { color: var(--muted) !important; }
 
 hr { border-color: var(--outline-soft) !important; }
-""",
-    unsafe_allow_html=True,
+</style>
+"""
 )
+
+# ------------------------------------------------------------------ greeting handling
+GREETINGS = {
+    "hi", "hello", "hey", "salam", "assalam", "assalamualaikum",
+    "good morning", "good evening", "good afternoon", "yo", "hola",
+}
+
+def is_greeting(text: str) -> bool:
+    return text.strip().lower() in GREETINGS
+
 
 # ------------------------------------------------------------------ cache
 @st.cache_resource(show_spinner=False)
@@ -268,28 +280,27 @@ with st.sidebar:
         st.rerun()
 
 # ------------------------------------------------------------------ hero
-st.markdown(
+st.html(
     """
 <div class="hero">
     <span class="badge">Material 3 Expressive • Streamlit</span>
     <h1>University Interactive Chatbot</h1>
     <p>Ask anything about admissions, academics, exams, scholarships, campus life, and university policies.</p>
 </div>
-""",
-    unsafe_allow_html=True,
+"""
 )
 
 # ------------------------------------------------------------------ KPIs
 c1, c2, c3, c4 = st.columns(4)
 with c1:
-    st.markdown(f'<div class="kpi"><div class="kpi-num">{len(txt_files)}</div><div class="kpi-lbl">Dataset Files</div></div>', unsafe_allow_html=True)
+    st.html(f'<div class="kpi"><div class="kpi-num">{len(txt_files)}</div><div class="kpi-lbl">Dataset Files</div></div>')
 with c2:
-    st.markdown(f'<div class="kpi"><div class="kpi-num">{len(records)}</div><div class="kpi-lbl">Q&A Entries</div></div>', unsafe_allow_html=True)
+    st.html(f'<div class="kpi"><div class="kpi-num">{len(records)}</div><div class="kpi-lbl">Q&A Entries</div></div>')
 with c3:
     turns = len(st.session_state.messages) // 2
-    st.markdown(f'<div class="kpi"><div class="kpi-num">{turns}</div><div class="kpi-lbl">Conversations</div></div>', unsafe_allow_html=True)
+    st.html(f'<div class="kpi"><div class="kpi-num">{turns}</div><div class="kpi-lbl">Conversations</div></div>')
 with c4:
-    st.markdown(f'<div class="kpi"><div class="kpi-num">{threshold:.2f}</div><div class="kpi-lbl">Threshold</div></div>', unsafe_allow_html=True)
+    st.html(f'<div class="kpi"><div class="kpi-num">{threshold:.2f}</div><div class="kpi-lbl">Threshold</div></div>')
 
 st.write("")
 
@@ -315,19 +326,17 @@ with tab_chat:
 
     for m in st.session_state.messages:
         if m["role"] == "user":
-            st.markdown(
+            st.html(
                 f'<div class="bubble-u"><div class="meta"><span>You</span>'
-                f'<span>{m["time"]}</span></div><div>{m["content"]}</div></div>',
-                unsafe_allow_html=True,
+                f'<span>{m["time"]}</span></div><div>{m["content"]}</div></div>'
             )
         else:
             sc = f" • {m['score']:.2f}" if show_score else ""
             body = m["content"].replace("\n", "<br>")
-            st.markdown(
+            st.html(
                 f'<div class="bubble-b"><div class="meta"><span>🤖 Bot</span>'
                 f'<span>{m["time"]}</span></div><div>{body}</div>'
-                f'<div class="chip">{m["source"]}{sc}</div></div>',
-                unsafe_allow_html=True,
+                f'<div class="chip">{m["source"]}{sc}</div></div>'
             )
 
     typed = st.chat_input("Ask a university question…")
@@ -337,7 +346,20 @@ with tab_chat:
     if active_q:
         ts = datetime.now().strftime("%H:%M")
         st.session_state.messages.append({"role": "user", "content": active_q, "time": ts})
-        res = search_kb(active_q, vectorizer, matrix, records, threshold=threshold)
+
+        if is_greeting(active_q):
+            res = {
+                "answer": (
+                    "Hello! 👋 I can help you with admissions, CGPA, exams, "
+                    "scholarships, campus life, hostel, and university policies. "
+                    "What would you like to know?"
+                ),
+                "source": "Greeting",
+                "score": 1.0,
+            }
+        else:
+            res = search_kb(active_q, vectorizer, matrix, records, threshold=threshold)
+
         st.session_state.messages.append(
             {
                 "role": "assistant",
