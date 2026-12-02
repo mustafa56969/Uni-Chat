@@ -1,0 +1,37 @@
+[TITLE: Campus, Library, IT & Student Support]
+
+Q: What facilities are available in the library?
+A: The library provides textbooks, reference books, research journals, quiet study areas, group discussion rooms, and digital resources including IEEE, ACM, and Springer databases. It is open from 8 AM to 10 PM on weekdays.
+
+Q: What facilities are available in computer labs?
+A: Computer labs provide high-performance workstations, licensed software (IDEs, MATLAB, Cisco Packet Tracer), high-speed internet, and project lab environments during scheduled hours. Lab access requires a valid student ID.
+
+Q: How do students get portal, LMS, or Wi-Fi access?
+A: Student accounts, LMS access, and Wi-Fi credentials are issued automatically after registration through the IT cell. Default credentials are sent to the student's official email. Password resets require visiting IT support with a student ID.
+
+Q: Who handles fee challans and dues?
+A: The Accounts Office handles all fee challans, dues, and payment receipts. Challans can be printed from the student portal and paid at designated banks. Late payments incur a fine after the due date.
+
+Q: Who handles transcripts and academic records?
+A: The Examination/Registrar Office handles official transcripts, degree issuance, and academic record verification. Transcript requests typically take 5-7 working days and require a processing fee.
+
+Q: Who guides students on coursework and projects?
+A: Each student is assigned a faculty advisor based on their department. Advisors guide course selection, project supervision, and academic planning. Department coordinators handle program-level issues.
+
+Q: What sports facilities are available on campus?
+A: The campus offers a cricket ground, football field, basketball and volleyball courts, a gymnasium, and indoor games (table tennis, badminton, chess). Sports teams participate in inter-university competitions.
+
+Q: Is there a cafeteria or food court on campus?
+A: Yes. The campus has a central cafeteria serving subsidized meals, snacks, and beverages. Additional food kiosks operate during peak hours. Hygiene inspections are conducted regularly.
+
+Q: What medical facilities are available?
+A: A basic medical room with a qualified nurse operates during campus hours for first aid and minor emergencies. Serious cases are referred to partner hospitals. Free ambulance service is available on call.
+
+Q: Is hostel accommodation available?
+A: Yes. Separate boys' and girls' hostels are available on campus with furnished rooms, Wi-Fi, laundry, mess facilities, and 24/7 security. Hostel applications open alongside admissions; seats are limited.
+
+Q: What transport services does the university provide?
+A: University-operated buses cover major city routes at subsidized monthly rates. Routes and pickup points are announced at the start of each semester. Private van services are also available near campus.
+
+Q: Are there student clubs and societies?
+A: Yes. Active societies include the Computing Society, Literary Club, Sports Club, Dramatics Society, and Entrepreneurship Club. Clubs organize events, competitions, and workshops throughout the year.

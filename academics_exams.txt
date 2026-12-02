@@ -1,0 +1,31 @@
+[TITLE: Academics, CGPA & Exams]
+
+Q: How is CGPA calculated?
+A: Grade points per course equal Credit Hours multiplied by Grade Point (e.g., A = 4.0, B = 3.0, C = 2.0). CGPA equals total cumulative grade points divided by total credit hours across all semesters completed.
+
+Q: What is the minimum attendance requirement for exams?
+A: Students must maintain at least 75% attendance in both theory and lab classes separately to sit for final exams. Students falling below this threshold are marked "not eligible" unless official medical or leave rules apply.
+
+Q: How are semester marks distributed?
+A: Course grading typically combines sessional work (quizzes, assignments, labs, presentations) worth 20%-30%, mid-term exams worth 20%-30%, and end-semester final exams worth 40%-50%, according to the approved course syllabus.
+
+Q: What is the grading system used?
+A: The university follows a 4.0 GPA scale: A (90-100) = 4.0, A- (85-89) = 3.7, B+ (80-84) = 3.3, B (75-79) = 3.0, B- (70-74) = 2.7, C+ (65-69) = 2.3, C (60-64) = 2.0, D (50-59) = 1.0, F (below 50) = 0.0.
+
+Q: What CGPA is required to remain in good standing?
+A: Students must maintain a minimum CGPA of 2.0 to remain in good academic standing. A CGPA below 2.0 for two consecutive semesters results in academic probation, and further decline may lead to dismissal.
+
+Q: How many times can I repeat a failed course?
+A: A failed course (F grade) can be repeated up to two times. The better grade replaces the old grade in the CGPA calculation, though the original attempt remains on the transcript.
+
+Q: What is the process for grade improvement?
+A: Students may apply for grade improvement in up to two courses per semester if they received C+ or lower. Approval requires the department head's consent and payment of a per-credit improvement fee.
+
+Q: How many credit hours per semester are allowed?
+A: Regular students may take 15-18 credit hours per semester. Students with CGPA above 3.5 may take up to 21 credit hours. Semester freeze or reduced load requires approval from the academic advisor.
+
+Q: What happens if I miss a final exam?
+A: Missing a final exam without prior approval results in an F grade for that course. Medical or emergency cases require written documentation submitted within 3 days, followed by a makeup exam approved by the Examination Committee.
+
+Q: What is the process for semester freeze?
+A: Students may apply for a semester freeze due to medical, financial, or personal reasons. The freeze must be approved before the mid-term exam; freezing after that point marks all enrolled courses as W (withdrawn).
