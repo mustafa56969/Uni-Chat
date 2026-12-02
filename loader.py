@@ -2,9 +2,14 @@ import glob
 import os
 import re
 
+EXCLUDED = {"requirements.txt"}
+
 
 def list_txt_files(data_dir: str) -> list[str]:
-    return sorted(glob.glob(os.path.join(data_dir, "*.txt")))
+    files = glob.glob(os.path.join(data_dir, "*.txt"))
+    return sorted(
+        f for f in files if os.path.basename(f) not in EXCLUDED
+    )
 
 
 def load_datasets(data_dir: str) -> list[dict]:
